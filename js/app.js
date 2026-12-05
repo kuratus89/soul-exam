@@ -825,6 +825,8 @@
       {
         tag: 'Step 1 of 6 • Welcome',
         title: 'Welcome to SoulExam',
+        gif: 'assets/tutorials/step1-welcome.gif',
+        gifAlt: 'Animated demo showing the clean starting screen and light/dark theme toggle',
         lead: 'Your static, privacy-first board exam & study planner. Everything you add is saved automatically in your browser — no account needed, and it survives page refreshes.',
         items: [
           ['1', 'Clean Slate by Default', 'You start with zero pre-loaded exams so you control your own schedule.'],
@@ -835,6 +837,8 @@
       {
         tag: 'Step 2 of 6 • Exams',
         title: 'Add Exams, Tags & Chapters',
+        gif: 'assets/tutorials/step2-add-exam.gif',
+        gifAlt: 'Animated demo showing adding an exam with subject, tag, quick-add chapter, and live countdown card',
         lead: 'Click "+ Add Exam" in the top bar to create an exam with its Subject, Exam Tag (like "Pre-Board 2" or "CBSE Board 2027"), Date, Time, and Chapters.',
         items: [
           ['1', 'Group by Exam Tag', 'In the Exams tab, group subjects sharing the same Exam Tag together or view chronologically.'],
@@ -845,6 +849,8 @@
       {
         tag: 'Step 3 of 6 • Chapters & Analysis',
         title: 'Cross-Exam Chapters & Analysis',
+        gif: 'assets/tutorials/step3-chapters.gif',
+        gifAlt: 'Animated demo showing ticking a chapter complete, viewing exams it appears in, and opening Analyze Chapters',
         lead: 'A single chapter can belong to multiple exams (e.g., Pre-Boards and Final Boards). Ticking a chapter complete updates every exam it appears in.',
         items: [
           ['1', 'Click Any Chapter', 'See every exam that chapter will come in, with dates and live countdowns.'],
@@ -855,6 +861,8 @@
       {
         tag: 'Step 4 of 6 • Today View',
         title: 'Dynamic Daily Study Plan & Warnings',
+        gif: 'assets/tutorials/step4-today.gif',
+        gifAlt: 'Animated demo showing checking off a Today study recommendation and updating readiness and streak',
         lead: 'The Today tab automatically tells you what to study next — suggesting multiple chapters ranked by exam proximity, multi-exam frequency, and overdue target dates.',
         items: [
           ['1', 'Smart Warnings', 'Get alerted when two exams fall <= 2 days apart or a subject falls behind its target dates.'],
@@ -864,6 +872,8 @@
       {
         tag: 'Step 5 of 6 • Dates & Exports',
         title: 'Important Dates, Calendar & Reminders',
+        gif: 'assets/tutorials/step5-dates-export.gif',
+        gifAlt: 'Animated demo showing Important Dates with Google Calendar and .ics export',
         lead: 'Track Practicals, Admit Card releases, Pre-Boards, and Result Day alongside your exams in the Important Dates tab.',
         items: [
           ['1', 'Google Calendar & .ics', 'Export any single exam, important date, or your entire schedule to Google Calendar or .ics.'],
@@ -914,6 +924,11 @@
           <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-0.02em; color:var(--text);">${esc(step.title)}</h3>
           <p style="margin:8px 0 0; font-size:13px; color:var(--text-muted); line-height:1.55;">${esc(step.lead)}</p>
         </div>
+        ${
+          step.gif
+            ? `<div class="tutorial-gif-wrap"><img class="tutorial-gif" src="${esc(step.gif)}" alt="${esc(step.gifAlt || step.title)}" /></div>`
+            : ''
+        }
         <div class="tutorial-feature-list">${itemsHtml}</div>
         ${
           step.isFinal

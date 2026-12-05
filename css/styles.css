@@ -751,6 +751,19 @@ body {
   margin-top: 1px;
 }
 
+.tutorial-gif-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--surface-2);
+}
+
+.tutorial-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Toast */
 .toast-container {
   position: fixed;
