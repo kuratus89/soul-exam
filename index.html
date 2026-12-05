@@ -13,9 +13,6 @@
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     
-    <!-- date-fns CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.30.0/index.min.js"></script>
-    
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     
@@ -44,6 +41,8 @@
                 <a href="#/chapters" class="nav-link hover:text-accent transition">Chapters</a>
                 <a href="#/today" class="nav-link hover:text-accent transition">Today</a>
                 <a href="#/analytics" class="nav-link hover:text-accent transition">Analytics</a>
+                <a href="#/dates" class="nav-link hover:text-accent transition">Dates</a>
+                <a href="#/settings" class="nav-link hover:text-accent transition">Settings</a>
             </nav>
             <div class="flex items-center gap-4">
                 <button id="theme-toggle" class="p-2 hover:bg-surface-2 rounded transition">
@@ -62,27 +61,9 @@
 
     <footer class="bg-surface border-t border-border mt-12">
         <div class="max-w-6xl mx-auto px-4 py-6 text-center text-text-muted">
-            <p>&copy; 2025 Soul Exam - Made with ❤️ for board exam students</p>
+            <p>Soul Exam - Board Exam Preparation Platform. Data stored locally in your browser.</p>
         </div>
     </footer>
-
-    <!-- Templates -->
-    <div id="templates" style="display: none;">
-        <!-- Modal template -->
-        <div id="modal-template">
-            <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 modal-overlay">
-                <div class="bg-surface rounded-lg p-6 max-w-md w-full mx-4 modal-content">
-                    <div class="flex justify-between items-center mb-4">
-                        <h2 class="modal-title text-xl font-bold"></h2>
-                        <button class="close-modal hover:bg-surface-2 p-1 rounded">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-                    <div class="modal-body"></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script src="/js/utils.js"></script>
     <script src="/js/storage.js"></script>
