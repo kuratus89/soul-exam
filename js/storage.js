@@ -2,6 +2,7 @@
 (function (global) {
   const STORAGE_KEY = 'soulexam_v2_state';
   const THEME_KEY = 'soulexam_theme';
+  const TUTORIAL_KEY = 'soulexam_tutorial_seen_v1';
 
   function uid(prefix) {
     return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -396,6 +397,21 @@
     } catch (e) {}
   }
 
+  function hasSeenTutorial() {
+    try {
+      return localStorage.getItem(TUTORIAL_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setTutorialSeen(seen = true) {
+    try {
+      if (seen) localStorage.setItem(TUTORIAL_KEY, '1');
+      else localStorage.removeItem(TUTORIAL_KEY);
+    } catch (e) {}
+  }
+
   global.SoulStorage = {
     uid,
     todayStr,
@@ -408,5 +424,7 @@
     buildBlankState,
     getTheme,
     setTheme,
+    hasSeenTutorial,
+    setTutorialSeen,
   };
 })(window);

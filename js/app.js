@@ -126,6 +126,10 @@
     openExamFormModal(null);
   });
 
+  document.getElementById('btn-tutorial-open').addEventListener('click', () => {
+    openTutorialModal(0);
+  });
+
   // Chapter Toggle Helper
   function toggleChapterComplete(chapterId) {
     const ch = state.chapters.find((c) => c.id === chapterId);
@@ -766,7 +770,10 @@
         </div>
 
         <section class="card stack-sm">
-          <h2 class="section-title">How GitHub Pages Persistence Works</h2>
+          <div class="row-between">
+            <h2 class="section-title">How GitHub Pages Persistence Works</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-replay-tutorial">Replay Tutorial</button>
+          </div>
           <p style="font-size:13px; color:var(--text-muted); margin:0;">
             SoulExam is a static site with no backend server. Every exam, chapter, completion checkmark, important date, and study streak is saved automatically in your browser's <code>localStorage</code> under your GitHub Pages origin. Refreshing or closing the tab keeps all your data. Use <strong>Download JSON Backup</strong> above if you clear browser data or switch devices.
           </p>
@@ -794,6 +801,9 @@
   }
 
   function closeModal() {
+    if (activeModal && activeModal.type === 'tutorial') {
+      S.setTutorialSeen(true);
+    }
     activeModal = null;
     $modalRoot.classList.remove('open');
     $modalRoot.setAttribute('aria-hidden', 'true');
@@ -808,6 +818,154 @@
     if (!activeModal) return;
     if (activeModal.type === 'examDetail') openExamDetailModal(activeModal.id);
     if (activeModal.type === 'chapterDetail') openChapterDetailModal(activeModal.id);
+  }
+
+  function openTutorialModal(stepIndex = 0) {
+    const steps = [
+      {
+        tag: 'Step 1 of 6 • Welcome',
+        title: 'Welcome to SoulExam',
+        lead: 'Your static, privacy-first board exam & study planner. Everything you add is saved automatically in your browser — no account needed, and it survives page refreshes.',
+        items: [
+          ['1', 'Clean Slate by Default', 'You start with zero pre-loaded exams so you control your own schedule.'],
+          ['2', 'Optional CBSE Presets', 'Want a quick demo or template? Load CBSE Class 10 or Class 12 anytime in Presets & Backup.'],
+          ['3', 'Light & Dark Mode', 'Toggle the sun/moon icon in the top bar anytime.'],
+        ],
+      },
+      {
+        tag: 'Step 2 of 6 • Exams',
+        title: 'Add Exams, Tags & Chapters',
+        lead: 'Click "+ Add Exam" in the top bar to create an exam with its Subject, Exam Tag (like "Pre-Board 2" or "CBSE Board 2027"), Date, Time, and Chapters.',
+        items: [
+          ['1', 'Group by Exam Tag', 'In the Exams tab, group subjects sharing the same Exam Tag together or view chronologically.'],
+          ['2', 'Quick-Add Chapters', 'Attach existing chapters or create new ones right inside the exam form.'],
+          ['3', 'Live Exam Detail', 'Click any exam card to open its live countdown (days, hours, mins, secs) and tick off chapters right there.'],
+        ],
+      },
+      {
+        tag: 'Step 3 of 6 • Chapters & Analysis',
+        title: 'Cross-Exam Chapters & Analysis',
+        lead: 'A single chapter can belong to multiple exams (e.g., Pre-Boards and Final Boards). Ticking a chapter complete updates every exam it appears in.',
+        items: [
+          ['1', 'Click Any Chapter', 'See every exam that chapter will come in, with dates and live countdowns.'],
+          ['2', 'Most Frequent Chapters', 'Use "Analyze Chapters" to find which chapters appear in the most exams.'],
+          ['3', 'Study First Ranking', 'See which incomplete chapters to study first based on the soonest exam date and exam count.'],
+        ],
+      },
+      {
+        tag: 'Step 4 of 6 • Today View',
+        title: 'Dynamic Daily Study Plan & Warnings',
+        lead: 'The Today tab automatically tells you what to study next — suggesting multiple chapters ranked by exam proximity, multi-exam frequency, and overdue target dates.',
+        items: [
+          ['1', 'Smart Warnings', 'Get alerted when two exams fall <= 2 days apart or a subject falls behind its target dates.'],
+          ['2', 'Readiness & Streaks', 'Track per-subject Readiness Scores (0–100%) and build a daily study streak by completing chapters.'],
+        ],
+      },
+      {
+        tag: 'Step 5 of 6 • Dates & Exports',
+        title: 'Important Dates, Calendar & Reminders',
+        lead: 'Track Practicals, Admit Card releases, Pre-Boards, and Result Day alongside your exams in the Important Dates tab.',
+        items: [
+          ['1', 'Google Calendar & .ics', 'Export any single exam, important date, or your entire schedule to Google Calendar or .ics.'],
+          ['2', 'Browser Reminders & Backups', 'Enable notifications via the bell icon, and download JSON backups in Presets & Backup.'],
+        ],
+      },
+      {
+        tag: 'Step 6 of 6 • Ready',
+        title: "You're All Set!",
+        lead: 'Pick how you want to begin. You can always reopen this guide from the "?" button in the header.',
+        items: [
+          ['+', 'Add Your First Exam', 'Create your own custom exam, tag, and chapter list right away.'],
+          ['★', 'Try a CBSE Preset', 'Explore with a pre-filled CBSE Class 12 or Class 10 schedule (fully editable).'],
+        ],
+        isFinal: true,
+      },
+    ];
+
+    const idx = Math.max(0, Math.min(steps.length - 1, stepIndex));
+    const step = steps[idx];
+    activeModal = { type: 'tutorial', id: idx };
+
+    const dotsHtml = steps
+      .map((_, i) => `<span class="tutorial-dot ${i === idx ? 'active' : ''}"></span>`)
+      .join('');
+
+    const itemsHtml = step.items
+      .map(
+        ([badge, heading, desc]) => `
+        <div class="tutorial-feature-item">
+          <span class="tutorial-bullet">${esc(badge)}</span>
+          <div>
+            <div style="font-weight:600; color:var(--text);">${esc(heading)}</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${esc(desc)}</div>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    const bodyHtml = `
+      <div class="stack-md">
+        <div class="row-between">
+          <span class="tutorial-step-tag">${esc(step.tag)}</span>
+          <div class="tutorial-dots" aria-label="Tutorial progress">${dotsHtml}</div>
+        </div>
+        <div>
+          <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-0.02em; color:var(--text);">${esc(step.title)}</h3>
+          <p style="margin:8px 0 0; font-size:13px; color:var(--text-muted); line-height:1.55;">${esc(step.lead)}</p>
+        </div>
+        <div class="tutorial-feature-list">${itemsHtml}</div>
+        ${
+          step.isFinal
+            ? `<div class="row-wrap" style="margin-top:4px;">
+                <button type="button" class="btn btn-primary btn-md" id="tut-action-add-exam">+ Add Your First Exam</button>
+                <button type="button" class="btn btn-secondary btn-md" id="tut-action-presets">Explore CBSE Presets</button>
+              </div>`
+            : ''
+        }
+      </div>
+    `;
+
+    const footerHtml = `
+      <button type="button" class="btn btn-ghost btn-sm" id="tut-skip" style="margin-right:auto;">Skip Tutorial</button>
+      ${idx > 0 ? `<button type="button" class="btn btn-secondary btn-sm" id="tut-prev">Back</button>` : ''}
+      ${
+        idx < steps.length - 1
+          ? `<button type="button" class="btn btn-primary btn-sm" id="tut-next">Next</button>`
+          : `<button type="button" class="btn btn-primary btn-sm" id="tut-finish">Start Exploring</button>`
+      }
+    `;
+
+    openModal('SoulExam Quick Guide', bodyHtml, footerHtml);
+
+    const finishTutorial = () => {
+      S.setTutorialSeen(true);
+      closeModal();
+    };
+
+    document.getElementById('tut-skip').addEventListener('click', finishTutorial);
+    const prevBtn = document.getElementById('tut-prev');
+    if (prevBtn) prevBtn.addEventListener('click', () => openTutorialModal(idx - 1));
+    const nextBtn = document.getElementById('tut-next');
+    if (nextBtn) nextBtn.addEventListener('click', () => openTutorialModal(idx + 1));
+    const finishBtn = document.getElementById('tut-finish');
+    if (finishBtn) finishBtn.addEventListener('click', finishTutorial);
+
+    const addExBtn = document.getElementById('tut-action-add-exam');
+    if (addExBtn) {
+      addExBtn.addEventListener('click', () => {
+        S.setTutorialSeen(true);
+        openExamFormModal(null);
+      });
+    }
+    const presetsBtn = document.getElementById('tut-action-presets');
+    if (presetsBtn) {
+      presetsBtn.addEventListener('click', () => {
+        S.setTutorialSeen(true);
+        closeModal();
+        navigate('settings');
+      });
+    }
   }
 
   function openExamDetailModal(examId) {
@@ -1472,6 +1630,9 @@
     }
     const btnExpIcsSet = document.getElementById('btn-export-ics-settings');
     if (btnExpIcsSet) btnExpIcsSet.addEventListener('click', exportAllIcs);
+
+    const btnReplayTut = document.getElementById('btn-replay-tutorial');
+    if (btnReplayTut) btnReplayTut.addEventListener('click', () => openTutorialModal(0));
   }
 
   // Global delegated clicks for chapters & exams (works in both main view and modals)
@@ -1522,4 +1683,7 @@
   renderThemeIcon();
   updateFooterStatus();
   navigate('today');
+  if (!S.hasSeenTutorial()) {
+    openTutorialModal(0);
+  }
 })();
