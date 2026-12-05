@@ -1,5 +1,9 @@
 const STORAGE_KEY = 'soulExam_data';
 
+function cloneDeepLocal(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
 const defaultData = {
   exams: [],
   chapters: [],
@@ -10,10 +14,10 @@ const defaultData = {
 function loadData() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : cloneDeep(defaultData);
+    return stored ? JSON.parse(stored) : cloneDeepLocal(defaultData);
   } catch (e) {
     console.error('Error loading data:', e);
-    return cloneDeep(defaultData);
+    return cloneDeepLocal(defaultData);
   }
 }
 
