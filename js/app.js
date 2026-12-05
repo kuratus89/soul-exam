@@ -800,6 +800,45 @@ function handleRouteChange() {
     renderPage('today');
   } else if (route === '#/analytics') {
     renderPage('analytics');
+
+function handleFileImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  importFromJSON(file).then(() => {
+    alert('Data imported successfully');
+    renderDashboard();
+  }).catch(err => {
+    alert('Error importing data: ' + err.message);
+  });
+}
+
+function handleRouteChange() {
+  const route = getCurrentRoute();
+  
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
+    if (link.href.includes(route.substring(1))) {
+      link.classList.add('active');
+    }
+  });
+  
+  if (route === '#/') {
+    renderPage('dashboard');
+  } else if (route === '#/exams') {
+    renderPage('exams');
+  } else if (route.startsWith('#/exams/')) {
+    const id = route.split('/')[2];
+    renderPage('exams-detail', { id });
+  } else if (route === '#/chapters') {
+    renderPage('chapters');
+  } else if (route.startsWith('#/chapters/')) {
+    const id = route.split('/')[2];
+    renderPage('chapters-detail', { id });
+  } else if (route === '#/today') {
+    renderPage('today');
+  } else if (route === '#/analytics') {
+    renderPage('analytics');
   } else if (route === '#/dates') {
     renderPage('dates');
   } else if (route === '#/settings') {
@@ -836,13 +875,27 @@ function setupMenuToggle() {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+function initializeApp() {
+  console.log('Initializing Soul Exam...');
   setupTheme();
   setupThemeToggle();
   setupMenuToggle();
-  handleRouteChange();
   
-  if (!getSettings().hasVisited) {
+  if (!window.location.hash) {
+    window.location.hash = '#/';
+  } else {
+    handleRouteChange();
+  }
+  
+  const settings = getSettings();
+  if (!settings.hasVisited) {
     updateSettings({ hasVisited: true });
   }
-});
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeApp);
+} else {
+  initializeApp();
+}

@@ -7,6 +7,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="Track your board exams, manage chapters, and get smart study recommendations." />
     
+    <!-- CSS Variables First -->
+    <link rel="stylesheet" href="/css/variables.css" />
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="/css/style.css" />
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -16,13 +22,11 @@
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     
-    <link rel="stylesheet" href="/css/variables.css" />
-    <link rel="stylesheet" href="/css/style.css" />
     <script>
         (function() {
             try {
-                var stored = localStorage.getItem('theme');
-                var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var stored = localStorage.getItem('soulExam_theme');
+                var theme = stored || 'light';
                 document.documentElement.setAttribute('data-theme', theme);
             } catch (e) {}
         })();
@@ -56,12 +60,14 @@
     </header>
 
     <main id="app" class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
-        <!-- Pages will be rendered here -->
+        <div style="text-align: center; padding: 40px 20px;">
+            <p style="color: var(--text-muted);">Loading Soul Exam...</p>
+        </div>
     </main>
 
     <footer class="bg-surface border-t border-border mt-12">
         <div class="max-w-6xl mx-auto px-4 py-6 text-center text-text-muted">
-            <p>Soul Exam - Board Exam Preparation Platform. Data stored locally in your browser.</p>
+            <p>Soul Exam - Board Exam Preparation Platform</p>
         </div>
     </footer>
 
